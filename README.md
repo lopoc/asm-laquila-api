@@ -5,7 +5,7 @@ This project provides a **FastAPI bridge** to fetch waste collection data from A
 ## Features
 
 - Fetch ASM L'Aquila events
-- Async + cached using `aiocache` (8 hour TTL)
+- Async + cached using `aiocache` (1 hour TTL)
 - Endpoints for today, tomorrow, or any date
 - Debug endpoint for raw events
 
