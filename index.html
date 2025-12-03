@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raccolta Rifiuti ASM L'Aquila</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border: 5px solid #000;
+            box-shadow: 12px 12px 0 #000;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #000;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #000;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .date {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ec4899;
+            margin-top: 8px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .waste-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 4px solid #000;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 6px 6px 0 #000;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .waste-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 #000;
+        }
+
+        /* Official ASM L'Aquila colors as backgrounds */
+        .waste-item[data-type="Carta Cartone e Tetra Pak"] { background: #e8e8e7; }
+        .waste-item[data-type="Plastica, Metalli e Alluminio"] { background: #fbc85c; }
+        .waste-item[data-type="Organico e Bioplastiche"] { background: #837565; }
+        .waste-item[data-type="Vetro"] { background: #4791c8; }
+        .waste-item[data-type="Secco Residuo Indifferenziato"] { background: #00b486; }
+
+        .waste-icon {
+            width: 60px;
+            height: 60px;
+            margin-right: 20px;
+            background: white;
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        .waste-info {
+            flex: 1;
+        }
+
+        .waste-type {
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: #000;
+        }
+
+        .no-collection {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 #000;
+        }
+
+        .no-collection .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .no-collection h3 {
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            background: #fff;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid #000;
+        }
+
+        .asm-link {
+            display: block;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            padding: 14px 24px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .asm-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #000;
+        }
+
+        .credits {
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 3px solid #000;
+            font-size: 0.85rem;
+            color: #000;
+        }
+
+        .credits-text {
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .credits-avatars {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .avatar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar a {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            transition: transform 0.1s ease;
+        }
+
+        .avatar a:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 #000;
+        }
+
+        .loading p {
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ec4899;
+            border-top: 5px solid #000;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                box-shadow: 8px 8px 0 #000;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .waste-item {
+                padding: 15px;
+                box-shadow: 4px 4px 0 #000;
+            }
+
+            .waste-item:hover {
+                transform: translate(-1px, -1px);
+                box-shadow: 5px 5px 0 #000;
+            }
+
+            .waste-icon {
+                width: 50px;
+                height: 50px;
+                margin-right: 15px;
+                box-shadow: 3px 3px 0 #000;
+            }
+
+            .waste-type {
+                font-size: 1.1rem;
+            }
+
+            .avatar {
+                height: 60px;
+            }
+
+            .credits-avatars {
+                max-width: 100%;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>L'Aquila - Prossima Raccolta</h1>
+            <div class="date" id="currentDate"></div>
+        </div>
+        
+        <div class="content">
+            <div id="wasteContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Caricamento dati...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <a href="https://www.asmaq.it/wp-content/uploads/2024/12/Calendario-2025-LAquila-Web.pdf" target="_blank" class="asm-link">
+                ASM - Calendario Completo 2025 ↗
+            </a>
+            <div class="credits">
+                <div class="credits-text">Made with ❤️ by</div>
+                <div class="credits-avatars">
+                    <div class="avatar">
+                        <a href="https://olografix.org" target="_blank" rel="noopener noreferrer">
+                            <img src="assets/mx-logo.png" alt="Olografix">
+                        </a>
+                    </div>
+                    <div class="avatar">
+                        <a href="https://www.instagram.com/spazio_praxis/" target="_blank" rel="noopener noreferrer">
+                            <img src="assets/praxis-logo.png" alt="Spazio Praxis">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wasteIcons = {
+            'Carta Cartone e Tetra Pak': '📄',
+            'Plastica, Metalli e Alluminio': '🥤',
+            'Organico e Bioplastiche': '🍃',
+            'Vetro': '🍷',
+            'Secco Residuo Indifferenziato': '🗑️',
+            'Nessuna raccolta': '❌'
+        };
+
+        // Determine next collection view based on time (switch to tomorrow after 8 AM)
+        function getNextCollection() {
+            const now = new Date();
+            return now.getHours() >= 8 ? 'tomorrow' : 'today';
+        }
+
+        async function loadNextCollection() {
+            const container = document.getElementById('wasteContainer');
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Caricamento prossima raccolta...</p>
+                </div>
+            `;
+
+            try {
+                const period = getNextCollection();
+                const response = await fetch(`/waste-schedule/${period}`);
+                const data = await response.json();
+
+                updateDate(data.date);
+                displayWasteData(data.collections);
+
+            } catch (error) {
+                console.error('Error loading data:', error);
+                container.innerHTML = `
+                    <div class="no-collection">
+                        <div class="icon">⚠️</div>
+                        <h3>Errore nel caricamento</h3>
+                        <p>Impossibile caricare i dati. Riprova più tardi.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function updateDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = 
+                date.toLocaleDateString('it-IT', options);
+        }
+
+        function displayWasteData(collections) {
+            const container = document.getElementById('wasteContainer');
+
+            if (!collections || collections.length === 0) {
+                container.innerHTML = `
+                    <div class="no-collection">
+                        <div class="icon">✅</div>
+                        <h3>Nessuna raccolta</h3>
+                        <p>Non ci sono raccolte programmate per questa data.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = collections.map(item => {
+                const wasteType = item.waste_type;
+                const icon = wasteIcons[wasteType] || '❓';
+
+                return `
+                    <div class="waste-item" data-type="${wasteType}">
+                        <div class="waste-icon">${icon}</div>
+                        <div class="waste-info">
+                            <div class="waste-type">${wasteType}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load next collection on page load (auto-select based on time)
+        window.addEventListener('DOMContentLoaded', () => {
+            loadNextCollection();
+        });
+    </script>
+</body>
+</html>
